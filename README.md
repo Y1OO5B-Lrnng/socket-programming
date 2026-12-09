@@ -11,14 +11,14 @@
 
 | 폴더 | 실습 내용 |
 |---|---|
-| labs_y1oo5b/lab1_socket_basics | • `my_network_info.py`: 내 컴퓨터 이름과 사설 IP 확인<br>• `raw_http_client.py`: socket으로 HTTP 요청을 직접 보내 DNS 조회부터 연결 종료까지 따라가기 |
-| labs_y1oo5b/lab2_echo | • 받은 메시지를 그대로 돌려주는 Echo 서버와 클라이언트<br>• bind, listen, accept로 서버 소켓 열기 |
-| labs_y1oo5b/lab3_protocol | • 메시지 끝을 정하는 규칙 두 가지: 줄바꿈(`\n`) 구분자, 4바이트 길이 헤더<br>• HELP, TIME, ECHO, UPPER, CALC, QUIT 명령어 서버와 클라이언트<br>• `stream_demo.py`: send 3번이 recv 1번에 붙어 오는 것과, LineReader로 다시 3줄로 나뉘는 것 관찰 |
-| labs_y1oo5b/lab4_multi_client | • 손님마다 스레드를 하나씩 만들어 여러 명을 동시에 받는 Echo 서버<br>• `load_test.py`: 클라이언트 N명이 동시에 접속해 걸린 시간을 재는 도구 |
-| labs_y1oo5b/lab5_chat | • 접속자 모두에게 메시지를 뿌리는(broadcast) 채팅 서버, 손님마다 스레드 하나<br>• 보내기와 받기 스레드를 나눈 클라이언트<br>• 닉네임 중복 막기, `/list`, `/quit` |
-| labs_y1oo5b/lab6_tools | • `port_checker.py`: 포트를 동시에 점검해 OPEN, CLOSED, FILTERED 판정<br>• `morning_check.py`: DNS, PING, PORT를 계층별로 점검하고 원인 진단<br>• `udp_echo_server.py`, `udp_echo_client.py`: UDP Echo와 재전송 |
-| labs_y1oo5b/practice1_health_check | • 웹서버 여러 대에 HTTP 요청을 보내 상태 코드와 응답 시간으로 UP, WARN, DOWN 판정<br>• `requests` 없이 socket만 사용 |
-| labs_y1oo5b/practice2_stock | • 바코드 단말기가 TCP로 재고를 조회하고 입고, 출고를 기록하는 서버<br>• `test_stock.py`: 서버에 요청 13개를 보내 응답을 맞춰 보는 자동 채점 |
+| lab1_socket_basics | • `my_network_info.py`: 내 컴퓨터 이름과 사설 IP 확인<br>• `raw_http_client.py`: socket으로 HTTP 요청을 직접 보내 DNS 조회부터 연결 종료까지 따라가기 |
+| lab2_echo | • 받은 메시지를 그대로 돌려주는 Echo 서버와 클라이언트<br>• bind, listen, accept로 서버 소켓 열기 |
+| lab3_protocol | • 메시지 끝을 정하는 규칙 두 가지: 줄바꿈(`\n`) 구분자, 4바이트 길이 헤더<br>• HELP, TIME, ECHO, UPPER, CALC, QUIT 명령어 서버와 클라이언트<br>• `stream_demo.py`: send 3번이 recv 1번에 붙어 오는 것과, LineReader로 다시 3줄로 나뉘는 것 관찰 |
+| lab4_multi_client | • 손님마다 스레드를 하나씩 만들어 여러 명을 동시에 받는 Echo 서버<br>• `load_test.py`: 클라이언트 N명이 동시에 접속해 걸린 시간을 재는 도구 |
+| lab5_chat | • 접속자 모두에게 메시지를 뿌리는(broadcast) 채팅 서버, 손님마다 스레드 하나<br>• 보내기와 받기 스레드를 나눈 클라이언트<br>• 닉네임 중복 막기, `/list`, `/quit` |
+| lab6_tools | • `port_checker.py`: 포트를 동시에 점검해 OPEN, CLOSED, FILTERED 판정<br>• `morning_check.py`: DNS, PING, PORT를 계층별로 점검하고 원인 진단<br>• `udp_echo_server.py`, `udp_echo_client.py`: UDP Echo와 재전송 |
+| practice1_health_check | • 웹서버 여러 대에 HTTP 요청을 보내 상태 코드와 응답 시간으로 UP, WARN, DOWN 판정<br>• `requests` 없이 socket만 사용 |
+| practice2_stock | • 바코드 단말기가 TCP로 재고를 조회하고 입고, 출고를 기록하는 서버<br>• `test_stock.py`: 서버에 요청 13개를 보내 응답을 맞춰 보는 자동 채점 |
 
 ### 폴더 사이 관계
 
@@ -376,38 +376,38 @@ Windows는 `SO_REUSEADDR` 때문에 같은 포트로 서버를 하나 더 켜도
 서버와 클라이언트를 터미널 두 개에 따로 켬.
 
 ```powershell
-cd labs_y1oo5b\lab1_socket_basics
+cd lab1_socket_basics
 python my_network_info.py
 python raw_http_client.py               # 기본 example.com. 다른 HTTP 사이트: python raw_http_client.py neverssl.com
 
-cd labs_y1oo5b\lab2_echo                # lab3도 같은 방법 (command_server.py, command_client.py)
+cd lab2_echo                # lab3도 같은 방법 (command_server.py, command_client.py)
 python echo_server.py                   # 터미널 A
 python echo_client.py                   # 터미널 B
 netstat -an | findstr 9000              # 터미널 C: 연결 상태 확인
 
-cd labs_y1oo5b\lab3_protocol
+cd lab3_protocol
 python stream_demo.py                   # 서버와 클라이언트를 한 프로그램 안에서 돌림. 9100 포트를 써서 practice2 서버와 동시에 켜지 않기
 
-cd labs_y1oo5b\lab4_multi_client
+cd lab4_multi_client
 python threaded_echo_server.py          # 터미널 A
 python load_test.py --clients 5         # 터미널 B. lab2 서버와 비교: --port 9000
 python ..\lab2_echo\echo_client.py 9002 # 터미널 C, D: 직접 여러 명 접속
 
-cd labs_y1oo5b\lab5_chat
+cd lab5_chat
 python chat_server.py                   # 터미널 A. 화면에 다른 PC용 접속 명령이 나옴
 python chat_client.py                   # 터미널 B, C. 다른 PC에서는 python chat_client.py <서버 IP>
 
-cd labs_y1oo5b\lab6_tools
+cd lab6_tools
 python port_checker.py                  # 127.0.0.1 기본 포트. 직접 지정: python port_checker.py 127.0.0.1 22 80 9000-9003
 python morning_check.py                 # 점검 대상은 파일 안 TARGETS를 환경에 맞게 수정
 python udp_echo_server.py               # 터미널 A
 python udp_echo_client.py               # 터미널 B. 서버를 끄고도 보내 보기
 
-cd labs_y1oo5b\practice1_health_check
+cd practice1_health_check
 python -m http.server 8080              # 터미널 A: 점검 대상 테스트 웹서버
 python health_check.py                  # 터미널 B
 
-cd labs_y1oo5b\practice2_stock
+cd practice2_stock
 python stock_server.py                  # 터미널 A
 python test_stock.py                    # 터미널 B: 자동 채점. 서버를 새로 켠 직후에 실행
 python stock_client.py                  # 터미널 B: 직접 입력해 보기
